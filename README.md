@@ -81,3 +81,9 @@ python -m pytest tests/ -q
 
 - **Hard:** requests only assigned when `time <= turn`; trucks must be full and idle; depot stock decreases on resupply; depots removed at zero stock.
 - **Soft:** minimize distance via assignment cost; Hungarian uses `time * 1000 + Manhattan` to prefer earlier due times.
+
+## Assumptions
+
+- Depots have a set number of resources, which can be depleted by trucks coming to resupply, therefore trucks that originate from one depot can resupply at other depots.
+- Requests come up at different locations on the city grid and can occur at anytime within the TIME_HORIZON, meaning not all requests come in at once immediately.
+- If a request is fulfilled before all trucks that are assigned to the location delivers its materials, then there is a chance for the location to be oversupplied.
